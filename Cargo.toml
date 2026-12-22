@@ -1,0 +1,41 @@
+[package]
+name = "wincon"
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ClementTsang/wincon"
+authors = ["Clement Tsang <cjhtsang@uwaterloo.ca>"]
+readme = "README.md"
+documentation = "https://docs.rs/wincon/"
+description = "Rust Windows bindings to various sources to get temperature data."
+categories = []
+keywords = []
+exclude = [
+    ".github/",
+    ".idea",
+    ".vscode/",
+    ".gitignore",
+    ".markdownlint.json",
+    "CHANGELOG.md",
+    "clippy.toml",
+    "rustfmt.toml",
+]
+
+[lib]
+test = true
+doctest = true
+doc = true
+
+[dependencies]
+
+[lints.rust]
+rust_2018_idioms = "deny"
+
+[lints.rustdoc]
+broken_intra_doc_links = "deny"
+missing_crate_level_docs = "deny"
+
+[lints.clippy]
+todo = "deny"
+unimplemented = "deny"
+missing_safety_doc = "deny"
