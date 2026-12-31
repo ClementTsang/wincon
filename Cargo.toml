@@ -26,7 +26,17 @@ test = true
 doctest = true
 doc = true
 
+[features]
+adl = ["dep:windows"]
+
 [dependencies]
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = ">=0.62, <0.102", optional = true, features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+] }
 
 [lints.rust]
 rust_2018_idioms = "deny"
