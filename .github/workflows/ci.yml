@@ -7,7 +7,8 @@ on:
     branches:
       - main
 
-permissions: {}
+permissions:
+  contents: read
 
 env:
   RUST_BACKTRACE: 1
@@ -16,7 +17,7 @@ env:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.repository != 'ClementTsang/wincon' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.repository != 'ClementTsang/winnow' }}
 
 jobs:
   windows:
