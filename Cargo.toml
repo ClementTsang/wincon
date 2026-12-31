@@ -27,6 +27,7 @@ doctest = true
 doc = true
 
 [features]
+default = ["adl"]
 adl = ["dep:windows"]
 
 [[example]]
