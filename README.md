@@ -30,6 +30,9 @@ for provider in wincon::providers()
 
     match provider.probe()? {
         ProviderReport::Adl(report) => println!("ADL adapters: {}", report.adapters.len()),
+        ProviderReport::D3dkmt(report) => {
+            println!("D3DKMT adapters: {}", report.adapters.len())
+        }
     }
 }
 ```
