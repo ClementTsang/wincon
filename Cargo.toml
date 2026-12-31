@@ -29,11 +29,17 @@ doc = true
 [features]
 default = ["adl"]
 adl = ["dep:windows"]
+d3dkmt = ["dep:windows", "windows/Wdk_Graphics_Direct3D"]
 
 [[example]]
 name = "adl_probe"
 path = "examples/adl_probe.rs"
 required-features = ["adl"]
+
+[[example]]
+name = "d3dkmt_probe"
+path = "examples/d3dkmt_probe.rs"
+required-features = ["d3dkmt"]
 
 [dependencies]
 
