@@ -1,6 +1,6 @@
 use std::process::ExitCode;
 
-use winnow::adl::{ADL_PMLOG_TEMPERATURE_CPU, AdapterError, AdapterReport, AdlReport};
+use wincon::adl::{ADL_PMLOG_TEMPERATURE_CPU, AdapterError, AdapterReport, AdlReport};
 
 const PMLOG_SUPPORT_GET: &str = "ADL2_Adapter_PMLog_Support_Get";
 
@@ -12,7 +12,7 @@ enum CpuSensorSupport {
 }
 
 fn main() -> ExitCode {
-    match winnow::adl::probe() {
+    match wincon::adl::probe() {
         Ok(report) => {
             print_report(&report);
             ExitCode::SUCCESS
@@ -96,7 +96,7 @@ fn cpu_sensor_support(adapter: &AdapterReport) -> CpuSensorSupport {
 #[cfg(test)]
 mod tests {
     use super::{CpuSensorSupport, PMLOG_SUPPORT_GET, cpu_sensor_support};
-    use winnow::adl::{ADL_PMLOG_TEMPERATURE_CPU, AdapterError, AdapterReport};
+    use wincon::adl::{ADL_PMLOG_TEMPERATURE_CPU, AdapterError, AdapterReport};
 
     fn adapter(sensor_ids: Vec<u16>, errors: Vec<AdapterError>) -> AdapterReport {
         AdapterReport {

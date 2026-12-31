@@ -1,12 +1,12 @@
 [package]
-name = "winnow"
+name = "wincon"
 version = "0.0.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/ClementTsang/winnow"
+repository = "https://github.com/ClementTsang/wincon"
 authors = ["Clement Tsang <cjhtsang@uwaterloo.ca>"]
 readme = "README.md"
-documentation = "https://docs.rs/winnow/"
+documentation = "https://docs.rs/wincon/"
 description = "Rust Windows bindings to various sources to get temperature data."
 categories = []
 keywords = []

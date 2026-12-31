@@ -1,20 +1,20 @@
-# winnow
+# wincon
 
 Rust Windows bindings to various sources to get temperature data.
 
-[<img src="https://img.shields.io/crates/v/winnow.svg?style=flat-square" alt="crates.io link">](https://crates.io/crates/winnow)
-[<img src="https://docs.rs/winnow/badge.svg" alt="Documentation">](https://docs.rs/winnow)
+[<img src="https://img.shields.io/crates/v/wincon.svg?style=flat-square" alt="crates.io link">](https://crates.io/crates/wincon)
+[<img src="https://docs.rs/wincon/badge.svg" alt="Documentation">](https://docs.rs/wincon)
 
 ## Usage
 
 An example of usage:
 
 ```rust
-use winnow::{BuildStatus, ProviderId, ProviderReport, RuntimeStatus};
+use wincon::{BuildStatus, ProviderId, ProviderReport, RuntimeStatus};
 
 let selected = [ProviderId::Adl];
 
-for provider in winnow::providers()
+for provider in wincon::providers()
     .into_iter()
     .filter(|provider| selected.contains(&provider.id))
 {
@@ -44,7 +44,7 @@ Each provider is included as a separate feature, and can be disabled on compile.
 
 ## Licensing
 
-`winnow` is dual-licensed under Apache 2.0 and MIT. Use the one that works for you.
+`wincon` is dual-licensed under Apache 2.0 and MIT. Use the one that works for you.
 
 ## Thanks
 

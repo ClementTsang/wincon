@@ -1,7 +1,7 @@
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
-    match winnow::d3dkmt::probe() {
+    match wincon::d3dkmt::probe() {
         Ok(report) => {
             if report.adapters.is_empty() {
                 println!("D3DKMT did not report any adapters.");
