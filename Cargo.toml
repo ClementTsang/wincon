@@ -29,6 +29,11 @@ doc = true
 [features]
 adl = ["dep:windows"]
 
+[[example]]
+name = "adl_probe"
+path = "examples/adl_probe.rs"
+required-features = ["adl"]
+
 [dependencies]
 
 [target.'cfg(windows)'.dependencies]
