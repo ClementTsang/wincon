@@ -217,11 +217,9 @@ mod windows {
 
     use windows::{
         Win32::{
-            Foundation::HMODULE,
+            Foundation::{FreeLibrary, HMODULE},
             System::{
-                LibraryLoader::{
-                    FreeLibrary, GetProcAddress, LOAD_LIBRARY_SEARCH_SYSTEM32, LoadLibraryExW,
-                },
+                LibraryLoader::{GetProcAddress, LOAD_LIBRARY_SEARCH_SYSTEM32, LoadLibraryExW},
                 Memory::{GetProcessHeap, HEAP_FLAGS, HeapAlloc},
             },
         },
@@ -728,7 +726,10 @@ mod windows {
         if size <= 0 {
             return null_mut();
         }
-        unsafe { HeapAlloc(GetProcessHeap(), HEAP_FLAGS(0), size as usize) }
+        let Ok(heap) = GetProcessHeap() else {
+            return null_mut();
+        };
+        unsafe { HeapAlloc(heap, HEAP_FLAGS(0), size as usize) }
     }
 
     fn decode_c_string(buffer: &[c_char]) -> String {
