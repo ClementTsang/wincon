@@ -161,6 +161,18 @@ pub fn probe() -> Result<AdlReport, AdlError> {
     }
 }
 
+pub(crate) fn check_available() -> Result<(), AdlError> {
+    #[cfg(all(windows, feature = "adl"))]
+    {
+        windows::check_available()
+    }
+
+    #[cfg(not(all(windows, feature = "adl")))]
+    {
+        Err(AdlError::UnsupportedPlatform)
+    }
+}
+
 #[cfg(any(test, all(windows, feature = "adl")))]
 fn parse_sensor_ids(raw_sensor_ids: &[u16]) -> Result<Vec<u16>, AdapterError> {
     let end = raw_sensor_ids
@@ -744,6 +756,10 @@ mod windows {
         let report = session.collect()?;
         session.close()?;
         Ok(report)
+    }
+
+    pub(super) fn check_available() -> Result<(), AdlError> {
+        AdlSession::new()?.close()
     }
 
     const _: () = {
