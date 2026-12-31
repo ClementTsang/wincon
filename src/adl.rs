@@ -11,7 +11,7 @@
 
 use std::{error::Error, fmt};
 
-#[cfg(any(windows, test))]
+#[cfg(any(test, all(windows, feature = "adl")))]
 const SENSOR_END: u16 = 0;
 
 /// ADL PMLog identifier for `ADL_PMLOG_TEMPERATURE_CPU`.
@@ -161,7 +161,7 @@ pub fn probe() -> Result<AdlReport, AdlError> {
     }
 }
 
-#[cfg(any(windows, test))]
+#[cfg(any(test, all(windows, feature = "adl")))]
 fn parse_sensor_ids(raw_sensor_ids: &[u16]) -> Result<Vec<u16>, AdapterError> {
     let end = raw_sensor_ids
         .iter()
@@ -171,7 +171,7 @@ fn parse_sensor_ids(raw_sensor_ids: &[u16]) -> Result<Vec<u16>, AdapterError> {
     Ok(raw_sensor_ids[..end].to_vec())
 }
 
-#[cfg(any(windows, test))]
+#[cfg(any(test, all(windows, feature = "adl")))]
 fn parse_raw_values(
     raw_values: &[[u32; 2]],
     supported_sensor_ids: &[u16],
@@ -569,7 +569,6 @@ mod windows {
 
     struct PmLogDevice<'a> {
         session: &'a AdlSession,
-        adapter_index: i32,
         handle: AdlDeviceHandle,
     }
 
@@ -586,11 +585,7 @@ mod windows {
                 });
             }
 
-            Ok(Self {
-                session,
-                adapter_index,
-                handle,
-            })
+            Ok(Self { session, handle })
         }
 
         fn close(&mut self) -> Result<(), AdapterError> {
@@ -670,7 +665,7 @@ mod windows {
             if data.is_null() {
                 return Err(AdapterError::MissingLogBuffer);
             }
-            if (data as usize) % align_of::<PmLogData>() != 0 {
+            if data.cast::<u8>().align_offset(align_of::<PmLogData>()) != 0 {
                 return Err(AdapterError::MissingLogBuffer);
             }
 
@@ -726,7 +721,7 @@ mod windows {
         if size <= 0 {
             return null_mut();
         }
-        let Ok(heap) = GetProcessHeap() else {
+        let Ok(heap) = (unsafe { GetProcessHeap() }) else {
             return null_mut();
         };
         unsafe { HeapAlloc(heap, HEAP_FLAGS(0), size as usize) }
